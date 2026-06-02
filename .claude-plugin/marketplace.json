@@ -29,6 +29,12 @@
       "description": "Capture YouTube videos as Markdown articles (subtitle-based or local Whisper) and Hacker News discussions as digests.",
       "version": "0.1.0",
       "source": "./youtube"
+    },
+    {
+      "name": "atlassian",
+      "description": "Atlassian Cloud skills: JIRA tickets, Confluence pages, and Bitbucket pull requests — sharing scoped-token auth.",
+      "version": "0.1.0",
+      "source": "./atlassian"
     }
   ]
 }
