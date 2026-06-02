@@ -10,7 +10,6 @@ description: |
   music, low-quality auto-captions). Slow: downloads audio and runs Whisper.
 allowed-tools: Bash, Read, Write, Agent
 compatibility: "Requires Bash 4+, Python 3, yt-dlp, jq, ffmpeg, openai-whisper."
-license: MIT
 ---
 
 # youtube-transcribe

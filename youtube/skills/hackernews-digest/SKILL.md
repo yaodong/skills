@@ -13,7 +13,6 @@ description: |
   not a browse-HN API tool.
 allowed-tools: Bash, Read, Write, Agent
 compatibility: "Requires Python 3 (stdlib only — no third-party packages) and network access to hn.algolia.com / hacker-news.firebaseio.com."
-license: MIT
 ---
 
 # hackernews-digest

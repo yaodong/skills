@@ -10,7 +10,6 @@ description: |
   instead.
 allowed-tools: Bash, Read, Write, Agent
 compatibility: "Requires Bash 4+, Python 3, yt-dlp, jq."
-license: MIT
 ---
 
 # youtube-subtitles

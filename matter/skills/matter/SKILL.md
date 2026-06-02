@@ -5,7 +5,6 @@ compatibility: "Requires the `matter` CLI on PATH and a Matter Pro subscription.
 metadata:
   author: yaodong
   version: "0.1"
-license: MIT
 ---
 
 # Matter

@@ -1,7 +1,6 @@
 ---
 name: conventional-commit
 description: Write and validate git commit messages following Conventional Commits spec.
-license: MIT
 compatibility: No external dependencies
 metadata:
   author: yaodong
