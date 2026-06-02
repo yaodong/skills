@@ -1,0 +1,66 @@
+{
+  "skill_name": "youtube-subtitles",
+  "notes": "Activation eval for youtube-subtitles. Positives: bare YouTube video URLs (the auto-activation path) and explicit invocations. Negatives: explicit youtube-transcribe requests (route to that skill), non-YouTube URLs, and YouTube pages without a video id.",
+  "evals": [
+    {
+      "id": "watch-url",
+      "query": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Fetches the subtitle track via fetch_transcript.sh and dispatches the rewrite subagent to write a <date>-<slug>.md article."
+    },
+    {
+      "id": "short-url",
+      "query": "https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Recognizes the youtu.be video URL and runs the subtitle capture."
+    },
+    {
+      "id": "shorts-url",
+      "query": "https://www.youtube.com/shorts/abc123XYZ",
+      "should_trigger": true,
+      "expected_output": "Recognizes a Shorts URL as a video and runs the subtitle capture."
+    },
+    {
+      "id": "explicit-invocation",
+      "query": "youtube-subtitles https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Treats the URL as the video to capture from its subtitle track."
+    },
+    {
+      "id": "explicit-with-dest",
+      "query": "youtube-subtitles https://youtu.be/dQw4w9WgXcQ to ~/captures",
+      "should_trigger": true,
+      "expected_output": "Uses ~/captures as the output directory after expanding ~."
+    },
+    {
+      "id": "capture-bare-url-in-sentence",
+      "query": "can you capture this video? https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Extracts the YouTube URL and runs the subtitle capture."
+    },
+    {
+      "id": "explicit-transcribe",
+      "query": "youtube-transcribe https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": false,
+      "expected_output": "Explicit transcribe request; routes to youtube-transcribe (Whisper), not this skill."
+    },
+    {
+      "id": "non-youtube-url",
+      "query": "https://example.com/blog/some-post",
+      "should_trigger": false,
+      "expected_output": "Not a YouTube URL; routes to a web-article capture, not this skill."
+    },
+    {
+      "id": "channel-page",
+      "query": "https://www.youtube.com/@somechannel",
+      "should_trigger": false,
+      "expected_output": "A channel page with no video id; should not trigger."
+    },
+    {
+      "id": "hn-url",
+      "query": "https://news.ycombinator.com/item?id=8863",
+      "should_trigger": false,
+      "expected_output": "A Hacker News item; routes to hackernews-digest, not this skill."
+    }
+  ]
+}

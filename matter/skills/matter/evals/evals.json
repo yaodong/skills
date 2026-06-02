@@ -1,0 +1,66 @@
+{
+  "skill_name": "matter",
+  "notes": "Activation eval for the matter skill: positive cases that should route to the Matter CLI, plus one negative (file-save) that should not trigger it.",
+  "evals": [
+    {
+      "id": "save-url-explicit",
+      "query": "save https://blog.example.com/post-123 to my reading list",
+      "should_trigger": true,
+      "expected_output": "Calls `matter items save --url 'https://blog.example.com/post-123'`."
+    },
+    {
+      "id": "save-url-implicit",
+      "query": "I'll read this later: https://example.com/article",
+      "should_trigger": true,
+      "expected_output": "Recognizes 'read this later' as a save action. Calls `matter items save --url ...`."
+    },
+    {
+      "id": "queue-readout",
+      "query": "what's in my reading queue?",
+      "should_trigger": true,
+      "expected_output": "Calls `matter items list --status queue --order library_position --plain`."
+    },
+    {
+      "id": "queue-no-keyword",
+      "query": "what should I read today?",
+      "should_trigger": true,
+      "expected_output": "Calls `matter items list --status queue --order library_position --plain --limit 10`."
+    },
+    {
+      "id": "search-topic",
+      "query": "find that article about rust async I saved last week",
+      "should_trigger": true,
+      "expected_output": "Calls `matter search 'rust async' --type items`."
+    },
+    {
+      "id": "archive-by-title",
+      "query": "archive 'How to do Great Work' in matter",
+      "should_trigger": true,
+      "expected_output": "Resolves to itm_ id via search or list, then `matter items update <id> --status archive`."
+    },
+    {
+      "id": "favorite-current",
+      "query": "favorite this article",
+      "should_trigger": true,
+      "expected_output": "Asks user which item if context is ambiguous, else `matter items update <id> --favorite true`."
+    },
+    {
+      "id": "list-highlights",
+      "query": "show me my highlights from the recent paul graham essay",
+      "should_trigger": true,
+      "expected_output": "Searches for the item, then `matter annotations list --item <id>`."
+    },
+    {
+      "id": "tag-add",
+      "query": "tag the rust article as 'work'",
+      "should_trigger": true,
+      "expected_output": "Resolves the item, then `matter tags add --item <id> --name 'work'`."
+    },
+    {
+      "id": "file-save",
+      "query": "save this PDF to my downloads folder",
+      "should_trigger": false,
+      "expected_output": "Filesystem save, not Matter save — use `mv` or browser download."
+    }
+  ]
+}

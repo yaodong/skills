@@ -1,0 +1,10 @@
+{
+  "id": "v1b",
+  "title": "Unknown language, ambiguous auto captions",
+  "language": null,
+  "subtitles": {},
+  "automatic_captions": {
+    "es": [{ "ext": "vtt" }],
+    "de": [{ "ext": "vtt" }]
+  }
+}

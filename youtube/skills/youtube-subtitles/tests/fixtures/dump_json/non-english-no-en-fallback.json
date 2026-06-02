@@ -1,0 +1,7 @@
+{
+  "id": "v3",
+  "title": "Chinese channel with English translation",
+  "language": "zh",
+  "subtitles": { "en": [{ "ext": "vtt" }] },
+  "automatic_captions": {}
+}

@@ -1,0 +1,66 @@
+{
+  "skill_name": "hackernews-digest",
+  "notes": "Activation eval. Positives are HN item permalinks and explicit invocations that should yield a discussion digest. Negatives are near-misses: HN listing/user pages (no single item to digest), browse-HN requests that belong to a general HN API tool not this capture skill, and non-HN URLs that route to other capture skills (e.g. youtube-subtitles) instead.",
+  "evals": [
+    {
+      "id": "bare-item-url",
+      "query": "https://news.ycombinator.com/item?id=8863",
+      "should_trigger": true,
+      "expected_output": "Runs fetch_thread.py on the item and dispatches the digest subagent to write a <date>-<slug>-discussion.md."
+    },
+    {
+      "id": "explicit-invocation",
+      "query": "hackernews-digest https://news.ycombinator.com/item?id=38912345",
+      "should_trigger": true,
+      "expected_output": "Treats the URL as the item to digest; fetches the thread and writes the prose digest."
+    },
+    {
+      "id": "digest-this-thread",
+      "query": "summarize this HN discussion for me: news.ycombinator.com/item?id=12345",
+      "should_trigger": true,
+      "expected_output": "Recognizes the HN item URL and produces the discussion digest."
+    },
+    {
+      "id": "ask-hn-item",
+      "query": "capture https://news.ycombinator.com/item?id=121003",
+      "should_trigger": true,
+      "expected_output": "Digests the Ask HN thread; story_url is null so no article half is reported."
+    },
+    {
+      "id": "explicit-with-dest",
+      "query": "hackernews-digest https://news.ycombinator.com/item?id=8863 to ~/captures",
+      "should_trigger": true,
+      "expected_output": "Uses ~/captures as the output directory after expanding ~."
+    },
+    {
+      "id": "listing-page",
+      "query": "https://news.ycombinator.com/news",
+      "should_trigger": false,
+      "expected_output": "A front-page listing, not a single item; this skill digests one discussion and should not trigger."
+    },
+    {
+      "id": "user-page",
+      "query": "https://news.ycombinator.com/user?id=someuser",
+      "should_trigger": false,
+      "expected_output": "A user profile page, not an item discussion; should not trigger."
+    },
+    {
+      "id": "browse-top-stories",
+      "query": "what are the top stories on Hacker News right now?",
+      "should_trigger": false,
+      "expected_output": "A browse/listing request for the HN API, not a single-thread capture; this skill should not trigger."
+    },
+    {
+      "id": "non-hn-article",
+      "query": "capture https://example.com/blog/some-post",
+      "should_trigger": false,
+      "expected_output": "A non-HN web article; handled by a different capture skill, not this skill."
+    },
+    {
+      "id": "youtube-url",
+      "query": "https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": false,
+      "expected_output": "A YouTube URL; routes to youtube-subtitles, not this skill."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "abc123",
+  "title": "An English Talk",
+  "language": "en",
+  "subtitles": { "en": [{ "ext": "vtt" }] },
+  "automatic_captions": {}
+}

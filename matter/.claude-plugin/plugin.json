@@ -1,0 +1,15 @@
+{
+  "name": "matter",
+  "description": "Manage your Matter reading library — save, list, search, triage, annotate, and tag articles. Wraps the Matter CLI.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "keywords": [
+    "matter",
+    "reading",
+    "read-later",
+    "articles"
+  ]
+}

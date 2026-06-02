@@ -1,0 +1,34 @@
+{
+  "name": "yaodong-skills",
+  "description": "Yaodong's personal Claude Code skills marketplace.",
+  "owner": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "matter",
+      "description": "Manage your Matter reading library — save, search, triage, annotate, and tag articles.",
+      "version": "0.1.0",
+      "source": "./matter"
+    },
+    {
+      "name": "things",
+      "description": "Manage Things 3 tasks — list, search, capture, schedule, and bulk-edit todos and projects. macOS only.",
+      "version": "0.1.0",
+      "source": "./things"
+    },
+    {
+      "name": "conventional-commit",
+      "description": "Write and validate git commit messages following the Conventional Commits spec.",
+      "version": "0.1.0",
+      "source": "./conventional-commit"
+    },
+    {
+      "name": "youtube",
+      "description": "Capture YouTube videos as Markdown articles (subtitle-based or local Whisper) and Hacker News discussions as digests.",
+      "version": "0.1.0",
+      "source": "./youtube"
+    }
+  ]
+}

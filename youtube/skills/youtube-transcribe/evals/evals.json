@@ -1,0 +1,54 @@
+{
+  "skill_name": "youtube-transcribe",
+  "notes": "Activation eval for youtube-transcribe. Positives: explicit youtube-transcribe / transcribe invocations on a YouTube URL. Negatives: bare YouTube URLs (route to the faster youtube-subtitles), non-YouTube URLs, and other capture targets.",
+  "evals": [
+    {
+      "id": "explicit-invocation",
+      "query": "youtube-transcribe https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Downloads audio and runs Whisper, then dispatches the rewrite subagent to write the article."
+    },
+    {
+      "id": "transcribe-shorthand",
+      "query": "transcribe https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Treats `transcribe <url>` as an explicit request and runs the local Whisper path."
+    },
+    {
+      "id": "explicit-with-dest",
+      "query": "youtube-transcribe https://www.youtube.com/watch?v=dQw4w9WgXcQ to ~/captures",
+      "should_trigger": true,
+      "expected_output": "Uses ~/captures as the output directory after expanding ~."
+    },
+    {
+      "id": "transcribe-no-subs",
+      "query": "this video has no captions, transcribe it: https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": true,
+      "expected_output": "Explicit transcribe intent; runs the local Whisper path."
+    },
+    {
+      "id": "bare-youtube-url",
+      "query": "https://youtu.be/dQw4w9WgXcQ",
+      "should_trigger": false,
+      "expected_output": "A bare YouTube URL auto-routes to youtube-subtitles (faster, no audio download); this skill needs explicit invocation."
+    },
+    {
+      "id": "watch-url-bare",
+      "query": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "should_trigger": false,
+      "expected_output": "Bare watch URL; routes to youtube-subtitles, not this skill."
+    },
+    {
+      "id": "non-youtube-transcribe",
+      "query": "transcribe https://example.com/podcast.mp3",
+      "should_trigger": false,
+      "expected_output": "Not a YouTube URL; this skill is YouTube-only and should not trigger."
+    },
+    {
+      "id": "hn-url",
+      "query": "https://news.ycombinator.com/item?id=8863",
+      "should_trigger": false,
+      "expected_output": "A Hacker News item; routes to hackernews-digest, not this skill."
+    }
+  ]
+}

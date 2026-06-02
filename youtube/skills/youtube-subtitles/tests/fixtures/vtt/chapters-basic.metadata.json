@@ -1,0 +1,6 @@
+{
+  "chapters": [
+    { "title": "Intro", "start_time": 0.0, "end_time": 2.0 },
+    { "title": "Next", "start_time": 2.0, "end_time": 4.0 }
+  ]
+}

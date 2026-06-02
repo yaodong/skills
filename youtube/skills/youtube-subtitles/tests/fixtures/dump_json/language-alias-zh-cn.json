@@ -1,0 +1,7 @@
+{
+  "id": "abc123",
+  "title": "A Chinese Talk",
+  "language": "zh-CN",
+  "subtitles": { "zh-Hans": [{ "ext": "vtt" }] },
+  "automatic_captions": {}
+}

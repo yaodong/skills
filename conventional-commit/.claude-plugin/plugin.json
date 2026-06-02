@@ -1,0 +1,15 @@
+{
+  "name": "conventional-commit",
+  "description": "Write and validate git commit messages following the Conventional Commits spec.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "keywords": [
+    "git",
+    "commits",
+    "conventional-commits",
+    "workflow"
+  ]
+}

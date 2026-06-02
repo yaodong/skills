@@ -1,0 +1,5 @@
+{
+  "chapters": [
+    { "title": "## not a heading: contains ]] and a\nnewline", "start_time": 0.0, "end_time": 2.0 }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "skill_name": "things",
+  "notes": "Starter set per agentskills.io/skill-creation/evaluating-skills. Mix of should_trigger and near-miss should_not_trigger queries. Expand and split into train/validation (~60/40) before iterating on the description.",
+  "evals": [
+    {
+      "id": "capture-no-keyword",
+      "query": "add 'buy oat milk' to my todo list for today",
+      "should_trigger": true,
+      "expected_output": "Calls `things add-todo --title 'buy oat milk' --when today` (or equivalent) and returns the new UUID."
+    },
+    {
+      "id": "capture-with-tags",
+      "query": "remind me to draft the Q3 plan tomorrow, tag it 'work' and 'planning'",
+      "should_trigger": true,
+      "expected_output": "Creates a todo titled 'Draft Q3 plan' scheduled tomorrow with both tags."
+    },
+    {
+      "id": "selection-aware",
+      "query": "what do I have selected in things right now?",
+      "should_trigger": true,
+      "expected_output": "Calls `things selected` and reports the items."
+    },
+    {
+      "id": "selection-implicit",
+      "query": "tag this one as 'urgent'",
+      "should_trigger": true,
+      "expected_output": "Calls `things selected` first to disambiguate 'this', then updates tags on the selected item(s)."
+    },
+    {
+      "id": "today-list-readout",
+      "query": "what's on my today list?",
+      "should_trigger": true,
+      "expected_output": "Calls `things list today` and summarizes the items."
+    },
+    {
+      "id": "inbox-triage",
+      "query": "help me triage my inbox",
+      "should_trigger": true,
+      "expected_output": "Calls `things list inbox`, then walks through items one by one, proposing complete/move/schedule actions and confirming before writes."
+    },
+    {
+      "id": "complete-by-title",
+      "query": "mark 'submit expense report' as done",
+      "should_trigger": true,
+      "expected_output": "Calls `things complete 'submit expense report'`. If ambiguous, surfaces candidates."
+    },
+    {
+      "id": "reschedule",
+      "query": "push the 'review PR #1234' task to next monday",
+      "should_trigger": true,
+      "expected_output": "Resolves the todo via search/get, then `things schedule --id <UUID> --date <YYYY-MM-DD for next monday>`."
+    },
+    {
+      "id": "tag-rename",
+      "query": "rename my 'urgent' tag to 'p1' everywhere",
+      "should_trigger": true,
+      "expected_output": "Calls `things rename-tag --from urgent --to p1` after confirming with user."
+    },
+    {
+      "id": "bulk-from-search",
+      "query": "complete every task with 'weekly review' in the title",
+      "should_trigger": true,
+      "expected_output": "Runs `things search 'weekly review'`, shows matches, confirms, then completes each by UUID."
+    },
+    {
+      "id": "gtd-phrasing",
+      "query": "I want to set up tag hierarchies for my GTD contexts",
+      "should_trigger": true,
+      "expected_output": "Lists existing tags, then uses `things set-parent-tag` to nest contexts under parents."
+    },
+    {
+      "id": "evening-scheduling",
+      "query": "add 'water plants' to my evening list",
+      "should_trigger": true,
+      "expected_output": "Calls add-todo with `--when evening` — must route through URL scheme (read references/url-scheme.md), warn user no UUID returned."
+    },
+
+    {
+      "id": "calendar-event",
+      "query": "add a calendar event for the dentist next thursday at 3pm",
+      "should_trigger": false,
+      "expected_output": "Calendar / Reminders task, not Things — agent should use a calendar tool, not this skill."
+    },
+    {
+      "id": "reminders-app",
+      "query": "set a reminder on my mac to grab the groceries at 5pm",
+      "should_trigger": false,
+      "expected_output": "macOS Reminders, not Things — different app even though both are 'reminders'."
+    },
+    {
+      "id": "linear-ticket",
+      "query": "create a linear ticket for the auth bug",
+      "should_trigger": false,
+      "expected_output": "Linear, not Things — different task system."
+    },
+    {
+      "id": "code-todo",
+      "query": "add a TODO comment in this file to clean up the helper function",
+      "should_trigger": false,
+      "expected_output": "Source-code TODO, not a Things task — edit the file directly."
+    },
+    {
+      "id": "shell-mv",
+      "query": "move things.py into the scripts folder",
+      "should_trigger": false,
+      "expected_output": "Filesystem move that happens to contain the word 'things' — use `mv`, not this skill."
+    },
+    {
+      "id": "asana-list",
+      "query": "list my asana tasks for today",
+      "should_trigger": false,
+      "expected_output": "Asana, not Things — different task manager."
+    }
+  ]
+}

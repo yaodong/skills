@@ -1,0 +1,10 @@
+{
+  "id": "v4",
+  "title": "Chinese channel with both",
+  "language": "zh",
+  "subtitles": {
+    "zh-Hans": [{ "ext": "vtt" }],
+    "en": [{ "ext": "vtt" }]
+  },
+  "automatic_captions": {}
+}

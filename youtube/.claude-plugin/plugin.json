@@ -1,0 +1,17 @@
+{
+  "name": "youtube",
+  "description": "Capture YouTube videos as Markdown articles (subtitle-based or local Whisper) and Hacker News discussions as digests.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "keywords": [
+    "youtube",
+    "transcription",
+    "subtitles",
+    "whisper",
+    "hackernews",
+    "capture"
+  ]
+}

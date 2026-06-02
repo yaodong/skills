@@ -1,0 +1,16 @@
+{
+  "name": "things",
+  "description": "Manage Things 3 tasks — list, search, capture, complete, schedule, and bulk-edit todos and projects. macOS only.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "keywords": [
+    "things",
+    "tasks",
+    "todo",
+    "gtd",
+    "macos"
+  ]
+}
