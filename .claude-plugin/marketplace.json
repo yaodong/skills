@@ -41,6 +41,12 @@
       "description": "Google Workspace skills backed by the gws CLI — starting with Google Docs (read, search, export, create, edit).",
       "version": "0.1.0",
       "source": "./google-workspace"
+    },
+    {
+      "name": "superpowers",
+      "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques. Vendored from github.com/obra/superpowers as a submodule.",
+      "version": "5.1.0",
+      "source": "./superpowers"
     }
   ]
 }
