@@ -35,6 +35,12 @@
       "description": "Atlassian Cloud skills: JIRA tickets, Confluence pages, and Bitbucket pull requests — sharing scoped-token auth.",
       "version": "0.1.0",
       "source": "./atlassian"
+    },
+    {
+      "name": "google-workspace",
+      "description": "Google Workspace skills backed by the gws CLI — starting with Google Docs (read, search, export, create, edit).",
+      "version": "0.1.0",
+      "source": "./google-workspace"
     }
   ]
 }

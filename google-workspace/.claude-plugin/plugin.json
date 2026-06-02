@@ -1,0 +1,16 @@
+{
+  "name": "google-workspace",
+  "description": "Google Workspace skills backed by the gws CLI — starting with Google Docs (read, search, export, create, edit).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yaodong Zhao",
+    "email": "yaodong.dev@gmail.com"
+  },
+  "keywords": [
+    "google-workspace",
+    "google-docs",
+    "google-drive",
+    "documents",
+    "gws"
+  ]
+}
